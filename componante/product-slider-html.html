@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saree Product Slider (HTML cards)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+<style>
+  :root{ --bg:#faf8f4; --ink:#1c1a17; --muted:#8b857c; --gold:#d4a017; }
+  body{ background:var(--bg); font-family:'Inter',system-ui,sans-serif; color:var(--ink); }
+  .sec-title{ font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; }
+
+  .marquee .swiper-wrapper{ transition-timing-function:linear !important; }
+  .marquee .swiper-slide{ width:230px; height:auto; }
+
+  .pcard{ display:block; text-decoration:none; color:inherit; }
+
+  .pimg{
+    position:relative; height:307px; border-radius:8px; overflow:hidden;
+    background:
+      radial-gradient(circle at 28% 28%, rgba(255,255,255,.38), transparent 42%),
+      linear-gradient(165deg, var(--a,#999) 0%, var(--b,#bbb) 36%, var(--c,#ddd) 66%, var(--d,#555) 100%);
+  }
+  .pimg img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .pimg::after{
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
+    background:repeating-linear-gradient(68deg, rgba(255,255,255,.10) 0 1px, transparent 1px 11px);
+  }
+
+  .badge-best{
+    position:absolute; top:20px; left:0; z-index:2;
+    background:var(--gold); color:#2a1d00; font-size:9px; font-weight:600;
+    letter-spacing:1.3px; text-transform:uppercase; padding:5px 9px; border-radius:0 2px 2px 0;
+  }
+  .wish{
+    position:absolute; top:12px; right:12px; z-index:3;
+    width:30px; height:30px; border:0; border-radius:50%; background:#fff;
+    display:grid; place-items:center; cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.12); transition:transform .2s;
+  }
+  .wish:hover{ transform:scale(1.1); }
+  .wish svg{ width:16px; height:16px; fill:none; stroke:#222; stroke-width:1.7; transition:all .2s; }
+  .wish.on svg{ fill:#d6244a; stroke:#d6244a; }
+
+  .pinfo{ padding-top:10px; }
+  .rate{ display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); }
+  .rate .stars{ color:var(--gold); font-size:10px; letter-spacing:1px; }
+  .pname{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.1rem; line-height:1.25; margin:4px 0 3px; }
+  .price{ font-size:14px; font-weight:600; }
+  .price s{ font-weight:400; font-size:12px; color:#aaa59c; margin-left:5px; }
+
+  @media (max-width:576px){
+    .marquee .swiper-slide{ width:180px; }
+    .pimg{ height:240px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =====================  HTML  ===================== -->
+<div class="container-fluid px-4 px-xl-5">
+  <div class="container-fluid py-5 px-4">
+
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="sec-title m-0">Bestsellers</h2>
+    </div>
+
+    <div class="swiper marquee row1 mb-5">
+      <div class="swiper-wrapper" id="row1">
+
+        <!-- ===== CARD (copy-paste korle notun card hobe) ===== -->
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#7b3fa0;--b:#c99ad0;--c:#f0aed4;--d:#2c1236">
+              <!-- IMAGE: niche comment tule src-e apnar image path din -->
+              <!-- <img src="images/saree-1.jpg" alt="Noor Wedding Silk"> -->
+              <span class="badge-best">Bestseller</span>
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.8</span></div>
+              <div class="pname">Noor Wedding Silk</div>
+              <div class="price">₹19,600<s>₹23,520</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#1f5f8b;--b:#8ea39f;--c:#f3c987;--d:#16303d">
+              <!-- <img src="images/saree-2.jpg" alt="Vasudha Brocade"> -->
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.5</span></div>
+              <div class="pname">Vasudha Brocade</div>
+              <div class="price">₹22,400<s>₹26,880</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#ee7a5c;--b:#f7b595;--c:#ffd5a0;--d:#6e2a1a">
+              <!-- <img src="images/saree-3.jpg" alt="Aarunya Emerald Kanjivaram"> -->
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.6</span></div>
+              <div class="pname">Aarunya Emerald Kanjivaram</div>
+              <div class="price">₹18,900<s>₹22,680</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#8e2c3c;--b:#c58a78;--c:#e3b562;--d:#2a0d12">
+              <!-- <img src="images/saree-4.jpg" alt="Saanjh Maroon Banarasi"> -->
+              <span class="badge-best">Bestseller</span>
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.7</span></div>
+              <div class="pname">Saanjh Maroon Banarasi</div>
+              <div class="price">₹24,500<s>₹29,400</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#c81e2b;--b:#e8662f;--c:#f4a540;--d:#3b1810">
+              <!-- <img src="images/saree-5.jpg" alt="Padma Wedding Silk"> -->
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.8</span></div>
+              <div class="pname">Padma Wedding Silk</div>
+              <div class="price">₹26,800<s>₹32,160</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#d6477d;--b:#f2a1b9;--c:#fbd3c0;--d:#7a2a45">
+              <!-- <img src="images/saree-6.jpg" alt="Ishani Rose Tissue"> -->
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.4</span></div>
+              <div class="pname">Ishani Rose Tissue</div>
+              <div class="price">₹15,200<s>₹18,240</s></div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="sec-title m-0">New Arrivals</h2>
+    </div>
+
+    <div class="swiper marquee row2">
+      <div class="swiper-wrapper" id="row2">
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#5a1230;--b:#a8553f;--c:#e2b96a;--d:#1d0a10">
+              <!-- <img src="images/new-1.jpg" alt="Mehr Royal Zari"> -->
+              <span class="badge-best">Bestseller</span>
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.9</span></div>
+              <div class="pname">Mehr Royal Zari</div>
+              <div class="price">₹31,500<s>₹37,800</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#d98a12;--b:#f1be5c;--c:#fde4a8;--d:#7a4a10">
+              <!-- <img src="images/new-2.jpg" alt="Kesar Festive Silk"> -->
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.3</span></div>
+              <div class="pname">Kesar Festive Silk</div>
+              <div class="price">₹13,800<s>₹16,560</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#1d2358;--b:#4a5aa0;--c:#d9b36a;--d:#0b0d26">
+              <!-- <img src="images/new-3.jpg" alt="Nilam Midnight Banarasi"> -->
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.7</span></div>
+              <div class="pname">Nilam Midnight Banarasi</div>
+              <div class="price">₹27,900<s>₹33,480</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#b9a98f;--b:#e6d9c0;--c:#f8efe0;--d:#6d5d46">
+              <!-- <img src="images/new-4.jpg" alt="Tara Ivory Organza"> -->
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.5</span></div>
+              <div class="pname">Tara Ivory Organza</div>
+              <div class="price">₹12,400<s>₹14,880</s></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="swiper-slide">
+          <a href="#" class="pcard">
+            <div class="pimg" style="--a:#7b3fa0;--b:#c99ad0;--c:#f0aed4;--d:#2c1236">
+              <!-- <img src="images/new-5.jpg" alt="Noor Wedding Silk"> -->
+              <button class="wish" aria-label="Add to wishlist"></button>
+            </div>
+            <div class="pinfo">
+              <div class="rate"><span class="stars">★★★★★</span><span>4.8</span></div>
+              <div class="pname">Noor Wedding Silk</div>
+              <div class="price">₹19,600<s>₹23,520</s></div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =====================  JAVASCRIPT  ===================== -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+(function () {
+
+  /* 1) Heart icon sob .wish button-e auto boshbe (HTML chhoto thakbe) */
+  const HEART = `<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.6-9.2C.8 7.3 2.6 3.5 6.3 3.5c2 0 3.5 1.1 4.2 2.4h3c.7-1.3 2.2-2.4 4.2-2.4 3.7 0 5.5 3.8 3.9 7.3C19.5 15.4 12 20 12 20z"/></svg>`;
+  const addHearts = root => root.querySelectorAll('.wish:empty').forEach(b => b.innerHTML = HEART);
+
+  /* 2) Card kom thakle auto duplicate hobe, jate loop kokhono faka na dekhay */
+  const fillSlides = wrap => {
+    const originals = Array.from(wrap.children);
+    while (wrap.children.length < 12) {
+      originals.forEach(n => wrap.appendChild(n.cloneNode(true)));
+    }
+  };
+
+  /* 3) Wishlist toggle (card-er link e jabe na) */
+  document.addEventListener('click', e => {
+    const w = e.target.closest('.wish');
+    if (!w) return;
+    e.preventDefault();
+    e.stopPropagation();
+    w.classList.toggle('on');
+  });
+
+  /* 4) Continuous marquee slider; hover korle pause */
+  const marquee = (selector, reverse) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    const wrap = el.querySelector('.swiper-wrapper');
+    addHearts(wrap);
+    fillSlides(wrap);
+
+    const s = new Swiper(el, {
+      slidesPerView: 'auto',
+      spaceBetween: 20,
+      loop: true,
+      loopAdditionalSlides: 10,
+      speed: 9000,
+      allowTouchMove: false,
+      autoplay: { delay: 0, disableOnInteraction: false, reverseDirection: reverse }
+    });
+
+    el.addEventListener('mouseenter', () => {
+      s.setTranslate(s.getTranslate());
+      s.wrapperEl.style.transitionDuration = '0ms';
+      s.autoplay.stop();
+    });
+    el.addEventListener('mouseleave', () => s.autoplay.start());
+  };
+
+  marquee('.row1', false);  // Right → Left
+  marquee('.row2', true);   // Left → Right
+
+})();
+</script>
+</body>
+</html>

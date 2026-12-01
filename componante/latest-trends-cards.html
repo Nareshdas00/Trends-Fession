@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latest Trends - Cards Slider</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+<style>
+  body{ margin:0; font-family:'Inter',system-ui,sans-serif; }
+
+  /* ============ SECTION (seam to seam) ============ */
+  .latest_section{
+    --lt-gutter:clamp(16px, 4vw, 72px);
+    --lt-ink:#14202e;
+    --lt-muted:#5b6672;
+    --lt-red:#c4161c;
+    background:linear-gradient(160deg,#eef1f5 0%,#e2e7ee 100%);
+    padding:70px var(--lt-gutter);
+    overflow:hidden;
+    min-height:640px;
+    display:flex; align-items:center;
+  }
+  .latest_grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:1.25fr 1fr 1fr;
+    gap:clamp(24px,4vw,64px);
+    align-items:center;
+  }
+
+  /* ---- LEFT : heading ---- */
+  .latest_pill{
+    display:inline-block; font-size:.7rem; letter-spacing:2px; text-transform:uppercase;
+    border:1px solid #9aa5b1; border-radius:30px; padding:6px 16px; color:var(--lt-ink); margin-bottom:22px;
+  }
+  .latest_heading{
+    font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase;
+    font-size:clamp(3.4rem,8.5vw,8rem); line-height:.92; letter-spacing:1px;
+    color:var(--lt-ink); margin:0 0 22px;
+  }
+  .latest_sub{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.25rem; color:var(--lt-muted); margin:0 0 26px;
+  }
+  .latest_btn{
+    display:inline-block; background:var(--lt-red); color:#fff; text-decoration:none;
+    font-size:.75rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    padding:13px 30px; border-radius:2px; transition:background .25s, transform .25s;
+  }
+  .latest_btn:hover{ background:#9d1015; color:#fff; transform:translateY(-2px); }
+
+  /* ---- CENTER : card swiper ---- */
+  .latest_center{ display:flex; flex-direction:column; align-items:center; }
+  .latest_swiper{ width:min(340px, 78vw); height:min(460px, 105vw); overflow:visible; }
+  .latest_swiper .swiper-slide{
+    border-radius:6px; overflow:hidden;
+    border:8px solid #fff;
+    box-shadow:0 22px 50px rgba(20,32,46,.28);
+    background:#fff;
+  }
+  .latest_photo{
+    position:relative; width:100%; height:100%;
+    background:
+      radial-gradient(circle at 50% 25%, rgba(255,255,255,.35), transparent 50%),
+      linear-gradient(165deg, var(--a,#a35) 0%, var(--b,#d98) 50%, var(--c,#312) 100%);
+  }
+  .latest_photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+  .latest_controls{ display:flex; align-items:center; gap:18px; margin-top:34px; }
+  .latest_arrow{
+    width:44px; height:44px; border-radius:50%; border:1px solid #9aa5b1; background:transparent;
+    color:var(--lt-ink); display:grid; place-items:center; cursor:pointer; transition:all .25s;
+  }
+  .latest_arrow:hover{ background:var(--lt-ink); color:#fff; border-color:var(--lt-ink); }
+  .latest_arrow svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .latest_counter{ font-family:'Anton',sans-serif; letter-spacing:2px; font-size:1.05rem; color:var(--lt-ink); min-width:70px; text-align:center; }
+  .latest_counter span{ color:#8a95a1; }
+
+  /* ---- RIGHT : info (changes with slide) ---- */
+  .latest_info_wrap{ position:relative; min-height:360px; }
+  .latest_info{
+    position:absolute; inset:0 auto auto 0; width:100%;
+    opacity:0; transform:translateY(18px); pointer-events:none;
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .latest_info.active{ opacity:1; transform:none; pointer-events:auto; }
+
+  .latest_info_label{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:var(--lt-red); margin:0 0 4px; }
+  .latest_info_title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(1.6rem,2.4vw,2.2rem); color:var(--lt-ink); margin:0 0 10px; line-height:1.1; }
+  .latest_info_desc{ font-size:.92rem; line-height:1.7; color:var(--lt-muted); margin:0 0 18px; }
+  .latest_list{ list-style:none; margin:0 0 22px; padding:0; }
+  .latest_list li{
+    display:flex; justify-content:space-between; gap:16px;
+    padding:11px 0; border-top:1px solid #c5ced8; font-size:.85rem; color:var(--lt-ink);
+  }
+  .latest_list li:last-child{ border-bottom:1px solid #c5ced8; }
+  .latest_list li span:first-child{ color:var(--lt-muted); letter-spacing:1px; text-transform:uppercase; font-size:.72rem; }
+  .latest_link{ color:var(--lt-ink); text-decoration:none; font-weight:600; font-size:.85rem; letter-spacing:1px; border-bottom:2px solid var(--lt-red); padding-bottom:2px; }
+
+  /* ---- responsive ---- */
+  @media (max-width:991px){
+    .latest_section{ padding:50px var(--lt-gutter); }
+    .latest_grid{ grid-template-columns:1fr; text-align:center; }
+    .latest_info_wrap{ min-height:340px; text-align:left; }
+    .latest_swiper{ margin:0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====================== HTML ====================== -->
+<section class="latest_section">
+  <div class="latest_grid">
+
+    <!-- ===== LEFT : HEADING ===== -->
+    <div class="latest_left">
+      <span class="latest_pill">New Season</span>
+      <h2 class="latest_heading">Latest<br>Trends</h2>
+      <p class="latest_sub">Ornate bridal &amp; festive weaves</p>
+      <a href="#" class="latest_btn">Shop Now</a>
+    </div>
+
+    <!-- ===== CENTER : CARDS SWIPER ===== -->
+    <div class="latest_center">
+      <div class="swiper latest_swiper">
+        <div class="swiper-wrapper">
+
+          <!-- ===== SLIDE (copy-paste korle notun card hobe; ekta info block-o add korben) ===== -->
+          <div class="swiper-slide">
+            <div class="latest_photo" style="--a:#b3195f;--b:#e8a0b8;--c:#3d1a2c">
+              <!-- IMAGE: comment tule apnar image path din -->
+              <!-- <img src="images/latest-1.jpg" alt="Magenta and Sage Duo"> -->
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="latest_photo" style="--a:#14604a;--b:#d9b86a;--c:#0b2a20">
+              <!-- <img src="images/latest-2.jpg" alt="Emerald Gold Kanjivaram"> -->
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="latest_photo" style="--a:#7a1230;--b:#e3b562;--c:#2a0d12">
+              <!-- <img src="images/latest-3.jpg" alt="Maroon Zari Banarasi"> -->
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="latest_photo" style="--a:#1d2358;--b:#d9b36a;--c:#0b0d26">
+              <!-- <img src="images/latest-4.jpg" alt="Midnight Gold"> -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="latest_controls">
+        <button class="latest_arrow latest_prev" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="latest_counter"><b class="latest_current">01</b> <span>/ <span class="latest_total">04</span></span></div>
+        <button class="latest_arrow latest_next" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== RIGHT : INFO (slide-er sathe change hoy; slide-er sonkhya = info-r sonkhya) ===== -->
+    <div class="latest_info_wrap">
+
+      <div class="latest_info active">
+        <p class="latest_info_label">Colour the Range</p>
+        <h3 class="latest_info_title">Magenta &amp; Sage Duo</h3>
+        <p class="latest_info_desc">A vivid magenta silk paired with a soft sage drape, finished with a fine zari border for festive evenings.</p>
+        <ul class="latest_list">
+          <li><span>Fabric</span><span>Banarasi Silk</span></li>
+          <li><span>Occasion</span><span>Wedding &amp; Festive</span></li>
+          <li><span>Colour</span><span>Magenta, Sage</span></li>
+          <li><span>From</span><span>₹14,900</span></li>
+        </ul>
+        <a href="#" class="latest_link">View Collection →</a>
+      </div>
+
+      <div class="latest_info">
+        <p class="latest_info_label">Colour the Range</p>
+        <h3 class="latest_info_title">Emerald Gold Kanjivaram</h3>
+        <p class="latest_info_desc">Deep emerald temple-border Kanjivaram with a rich gold pallu, woven the traditional way.</p>
+        <ul class="latest_list">
+          <li><span>Fabric</span><span>Kanjivaram Silk</span></li>
+          <li><span>Occasion</span><span>Bridal</span></li>
+          <li><span>Colour</span><span>Emerald, Gold</span></li>
+          <li><span>From</span><span>₹18,900</span></li>
+        </ul>
+        <a href="#" class="latest_link">View Collection →</a>
+      </div>
+
+      <div class="latest_info">
+        <p class="latest_info_label">Colour the Range</p>
+        <h3 class="latest_info_title">Maroon Zari Banarasi</h3>
+        <p class="latest_info_desc">Classic maroon Banarasi with dense zari butis and an heirloom-style border. A timeless wedding pick.</p>
+        <ul class="latest_list">
+          <li><span>Fabric</span><span>Pure Silk</span></li>
+          <li><span>Occasion</span><span>Wedding</span></li>
+          <li><span>Colour</span><span>Maroon, Gold</span></li>
+          <li><span>From</span><span>₹24,500</span></li>
+        </ul>
+        <a href="#" class="latest_link">View Collection →</a>
+      </div>
+
+      <div class="latest_info">
+        <p class="latest_info_label">Colour the Range</p>
+        <h3 class="latest_info_title">Midnight Gold</h3>
+        <p class="latest_info_desc">Midnight blue silk lit up by gold zari work. Elegant, rich and perfect for evening celebrations.</p>
+        <ul class="latest_list">
+          <li><span>Fabric</span><span>Silk Brocade</span></li>
+          <li><span>Occasion</span><span>Evening &amp; Party</span></li>
+          <li><span>Colour</span><span>Navy, Gold</span></li>
+          <li><span>From</span><span>₹27,900</span></li>
+        </ul>
+        <a href="#" class="latest_link">View Collection →</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== JAVASCRIPT ====================== -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+(function () {
+
+  const latestSwiperEl = document.querySelector('.latest_swiper');
+  const latestInfos    = Array.from(document.querySelectorAll('.latest_info'));
+  const latestCurrent  = document.querySelector('.latest_current');
+  const latestTotal    = document.querySelector('.latest_total');
+  if (!latestSwiperEl) return;
+
+  const latestPad = function (n) { return String(n).padStart(2, '0'); };
+
+  /* Cards effect Swiper */
+  const latestSwiper = new Swiper(latestSwiperEl, {
+    effect: 'cards',
+    grabCursor: true,
+    rewind: true,                      // shesh slide-er por abar prothom-e
+    speed: 800,
+    cardsEffect: {
+      perSlideOffset: 9,               // pechoner card koto dure
+      perSlideRotate: 3,               // pechoner card koto degree ghure
+      rotate: true,
+      slideShadows: true
+    },
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true          // hover korle pause, sore gele abar slide
+    }
+  });
+
+  latestTotal.textContent = latestPad(latestSwiper.slides.length);
+
+  /* Slide bodlale right-er info + counter bodlabe */
+  const latestSync = function () {
+    const i = latestSwiper.activeIndex;
+    latestInfos.forEach(function (el, idx) { el.classList.toggle('active', idx === i); });
+    latestCurrent.textContent = latestPad(i + 1);
+  };
+  latestSwiper.on('slideChange', latestSync);
+  latestSync();
+
+  /* Prev / Next */
+  document.querySelector('.latest_prev').addEventListener('click', function () { latestSwiper.slidePrev(); });
+  document.querySelector('.latest_next').addEventListener('click', function () { latestSwiper.slideNext(); });
+
+})();
+</script>
+</body>
+</html>

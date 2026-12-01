@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DRIFT — Draped in Stories</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600&family=Oswald:wght@500;700&family=Caveat:wght@500&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 + Swiper 11 + Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ============ ANNOUNCEMENT BAR ============ -->
+  <div class="announce">
+    <div class="container d-flex justify-content-center align-items-center gap-4 flex-wrap">
+      <span><i class="bi bi-stars"></i> New Drop</span>
+      <span class="tag-yellow">Up to 40% off</span>
+      <span>Free shipping all over India</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid px-4 px-xl-5">
+        <a class="navbar-brand brand" href="#">
+          <span class="brand-name">Trends</span>
+          <small>Draped in Stories</small>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-label="Menu">
+          <i class="bi bi-list text-white fs-1"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#moods">Sarees</a></li>
+            <li class="nav-item"><a class="nav-link" href="#bridal">Collections</a></li>
+            <li class="nav-item"><a class="nav-link" href="#occasion">Occasion</a></li>
+            <li class="nav-item"><a class="nav-link" href="#footer">About</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 header-tools">
+            <label class="search-box d-none d-xl-flex"><i class="bi bi-search"></i>
+              <input type="text" placeholder="Search for sarees, fabrics, stories…">
+            </label>
+            <a href="#"><i class="bi bi-heart"></i></a>
+            <a href="#"><i class="bi bi-person"></i></a>
+            <a href="#" class="position-relative"><i class="bi bi-bag"></i><b class="cart-count"
+                id="cartCount">0</b></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class=" banner" id="banner">
+    <!-- hero -->
+    <div class="stage">
+      <!-- src JS diye boshe (puro video memory-te load kore, tai scrub ekdom smooth) -->
+      <video id="vid" data-src="/image/banner_vi.mp4" poster="/image/banner-poster.jpg" muted playsinline
+        preload="auto"></video>
+      <div class="overlay">
+        <div id="copy">
+          <p class="hero-tagline">TRADITION MEETS TOMORROW</p>
+
+          <h1>
+            More<br>
+            Than a Saree
+          </h1>
+
+          <p>
+            Timeless weaves. Modern expressions.<br>
+            Drape your story in every moment.
+          </p>
+
+          <a href="#collection">Explore Collection <span>→</span></a>
+        </div>
+      </div>
+      <div class="progress" id="bar"></div>
+    </div>
+
+
+  </section>
+  <!-- Scrolling Announcement Bar -->
+  <div class="top-marquee">
+    <marquee behavior="scroll" direction="left" scrollamount="5" loop="infinite" onmouseover="this.stop()"
+      onmouseout="this.start()">
+
+      <span>Free Shipping Across India</span>
+      <span class="marquee-separator">✦</span>
+
+      <span>Shop Our Exclusive Saree Collection</span>
+      <span class="marquee-separator">✦</span>
+
+      <span>Handcrafted With Love & Tradition</span>
+      <span class="marquee-separator">✦</span>
+
+      <span>New Arrivals – Explore Now</span>
+      <span class="marquee-separator">✦</span>
+
+      <span>Timeless Weaves, Modern Expressions</span>
+      <span class="marquee-separator">✦</span>
+
+      <span>Celebrate Every Special Moment</span>
+      <span class="marquee-separator">✦</span>
+
+    </marquee>
+  </div>
+  <!-- ============ SIX MOODS (arched categories) ============ -->
+  <section class="section" id="moods">
+    <div class="container px-4 px-xl-5">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+        <h2 class="sec-title big">SIX MOODS.<small>Shop by mood</small></h2>
+        <p class="muted col-md-4 mb-0">Every saree begins as a feeling. Choose yours and let the drape follow.</p>
+      </div>
+      <div class="row">
+        <div class="category-wrapper">
+
+          <!-- Category 1 -->
+          <a href="#" class="category-item">
+            <div class="category-image">
+              <img src="image/category/1.jpeg" alt="Traditional Puja">
+            </div>
+            <h6>Traditional Puja</h6>
+          </a>
+
+
+
+          <!-- Category 3 -->
+          <a href="#" class="category-item">
+            <div class="category-image">
+              <img src="image/category/2.jpeg" alt="Festival Collection">
+            </div>
+            <h6>Festival Collection</h6>
+          </a>
+
+          <!-- Category 4 -->
+          <a href="#" class="category-item">
+            <div class="category-image">
+              <img src="image/category/3.jpeg" alt="Cultural Events">
+            </div>
+            <h6>Cultural Events</h6>
+          </a>
+
+          <!-- Category 5 -->
+          <a href="#" class="category-item">
+            <div class="category-image">
+              <img src="image/category/4.jpeg" alt="Traditional Wear">
+            </div>
+            <h6>Traditional Wear</h6>
+          </a>
+
+          <!-- Category 6 -->
+          <a href="#" class="category-item">
+            <div class="category-image">
+              <img src="image/category/1.jpeg" alt="Special Occasions">
+            </div>
+            <h6>Special Occasions</h6>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WOVEN TO BE REMEMBERED (coverflow) ============ -->
+  <section class="section_woven pt-0">
+    <div class="container-fluid px-4 px-xl-5">
+      <p class="eyebrow dark">The Drift signatures</p>
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <h2 class="sec-title">Woven to Be <em>Remembered</em></h2>
+        <a href="#" class="link-sm">Explore the edit →</a>
+      </div>
+    </div>
+    <div class="arc-stage" id="arcStage"></div>
+
+  </section>
+
+
+
+
+  <!-- ============ BEST SELLERS ============ -->
+  <section class="section_best_sell wave-top" id="best">
+
+    <div class="container-fluid  px-4">
+
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <h2 class="secbest-title m-0">Bestsellers</h2>
+      </div>
+
+      <div class="swiper marquee row1 mb-5">
+        <div class="swiper-wrapper" id="row1">
+
+          <!-- ===== CARD (copy-paste korle notun card hobe) ===== -->
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#7b3fa0;--b:#c99ad0;--c:#f0aed4;--d:#2c1236">
+                <!-- IMAGE: niche comment tule src-e apnar image path din -->
+                <img src="image/bestsell/best-6.png" alt="Noor Wedding Silk">
+                <span class="badge-best">Bestseller</span>
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.8</span></div>
+                <div class="pname">Noor Wedding Silk</div>
+                <div class="price">₹19,600<s>₹23,520</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#1f5f8b;--b:#8ea39f;--c:#f3c987;--d:#16303d">
+                <img src="image/bestsell/best-1.png" alt="Vasudha Brocade">
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.5</span></div>
+                <div class="pname">Vasudha Brocade</div>
+                <div class="price">₹22,400<s>₹26,880</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#ee7a5c;--b:#f7b595;--c:#ffd5a0;--d:#6e2a1a">
+                <img src="image/bestsell/best-2.png" alt="Aarunya Emerald Kanjivaram">
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.6</span></div>
+                <div class="pname">Aarunya Emerald Kanjivaram</div>
+                <div class="price">₹18,900<s>₹22,680</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#8e2c3c;--b:#c58a78;--c:#e3b562;--d:#2a0d12">
+                <img src="image/bestsell/best-3.png" alt="Saanjh Maroon Banarasi">
+                <span class="badge-best">Bestseller</span>
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.7</span></div>
+                <div class="pname">Saanjh Maroon Banarasi</div>
+                <div class="price">₹24,500<s>₹29,400</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#c81e2b;--b:#e8662f;--c:#f4a540;--d:#3b1810">
+                <img src="image/bestsell/best-4.png" alt="Padma Wedding Silk">
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.8</span></div>
+                <div class="pname">Padma Wedding Silk</div>
+                <div class="price">₹26,800<s>₹32,160</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#d6477d;--b:#f2a1b9;--c:#fbd3c0;--d:#7a2a45">
+                <img src="image/bestsell/best-5.png" alt="Ishani Rose Tissue">
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.4</span></div>
+                <div class="pname">Ishani Rose Tissue</div>
+                <div class="price">₹15,200<s>₹18,240</s></div>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <h2 class="secbest-title m-0">New Arrivals</h2>
+      </div>
+
+      <div class="swiper marquee row2">
+        <div class="swiper-wrapper" id="row2">
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#5a1230;--b:#a8553f;--c:#e2b96a;--d:#1d0a10">
+                <img src="image/bestsell/best-5.png" alt="Mehr Royal Zari">
+                <span class="badge-best">Bestseller</span>
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.9</span></div>
+                <div class="pname">Mehr Royal Zari</div>
+                <div class="price">₹31,500<s>₹37,800</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#d98a12;--b:#f1be5c;--c:#fde4a8;--d:#7a4a10">
+                <img src="image/bestsell/best-6.png" alt="Kesar Festive Silk">
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.3</span></div>
+                <div class="pname">Kesar Festive Silk</div>
+                <div class="price">₹13,800<s>₹16,560</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#1d2358;--b:#4a5aa0;--c:#d9b36a;--d:#0b0d26">
+                <img src="image/bestsell/best-4.png" alt="Nilam Midnight Banarasi">
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.7</span></div>
+                <div class="pname">Nilam Midnight Banarasi</div>
+                <div class="price">₹27,900<s>₹33,480</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#b9a98f;--b:#e6d9c0;--c:#f8efe0;--d:#6d5d46">
+                <img src="image/bestsell/best-3.png" alt="Tara Ivory Organza">
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.5</span></div>
+                <div class="pname">Tara Ivory Organza</div>
+                <div class="price">₹12,400<s>₹14,880</s></div>
+              </div>
+            </a>
+          </div>
+
+          <div class="swiper-slide">
+            <a href="#" class="pcard">
+              <div class="pimg" style="--a:#7b3fa0;--b:#c99ad0;--c:#f0aed4;--d:#2c1236">
+                <img src="image/bestsell/best-2.png" alt="Noor Wedding Silk">
+                <button class="wish" aria-label="Add to wishlist"></button>
+              </div>
+              <div class="pinfo">
+                <div class="rate"><span class="stars">★★★★★</span><span>4.8</span></div>
+                <div class="pname">Noor Wedding Silk</div>
+                <div class="price">₹19,600<s>₹23,520</s></div>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <div class="container-fluid px-4 px-xl-5">
+
+      <div class="swiper bestSwiper">
+        <div class="swiper-wrapper" id="bestWrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BRIDAL (dark) ============ -->
+  <section class="section bridal" id="bridal">
+    <div class="container-fluid px-4 px-xl-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-3">
+          <div class="ph bridal-hero" style="--a:#b3202f;--b:#f0a742;--c:#3a0710">
+            <div class="bridal-cap">
+              <h3>The Bridal<br>Collection</h3><a href="#">View the collection →</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-9">
+          <div class="dark_product_section">
+            <div class="d-flex justify-content-between align-items-end mb-3">
+              <h2 class="secbest-title m-0">The Bridal Collection</h2>
+            </div>
+            <div class="swiper dark_product_slider">
+              <div class="swiper-wrapper" id="darkProductWrapper">
+
+                <!-- ===== CARD (copy-paste korle notun card hobe) ===== -->
+                <div class="swiper-slide">
+                  <div class="dark_product_card">
+                    <div class="dark_product_img" style="--a:#1f5f8b;--b:#8ea39f;--c:#f3c987;--d:#16303d">
+                      <!-- IMAGE: comment tule apnar image path din -->
+                      <img src="image/bestsell/best-5.png" alt="Vasudha Brocade">
+                      <button class="dark_product_wish" aria-label="Add to wishlist"></button>
+                    </div>
+                    <div class="dark_product_info">
+                      <div class="dark_product_rate"><span class="dark_product_stars">★★★★★</span><span>4.5</span></div>
+                      <div class="dark_product_name">Vasudha Brocade</div>
+                      <div class="dark_product_price">₹22,400<s>₹26,880</s></div>
+                    </div>
+                    <button class="dark_product_cart_btn">Add to Cart</button>
+                  </div>
+                </div>
+
+                <div class="swiper-slide">
+                  <div class="dark_product_card">
+                    <div class="dark_product_img" style="--a:#ee7a5c;--b:#f7b595;--c:#ffd5a0;--d:#6e2a1a">
+                      <img src="image/bestsell/best-2.png" alt="Aarunya Emerald Kanjivaram">
+                      <button class="dark_product_wish" aria-label="Add to wishlist"></button>
+                    </div>
+                    <div class="dark_product_info">
+                      <div class="dark_product_rate"><span class="dark_product_stars">★★★★★</span><span>4.6</span></div>
+                      <div class="dark_product_name">Aarunya Emerald Kanjivaram</div>
+                      <div class="dark_product_price">₹18,900<s>₹22,680</s></div>
+                    </div>
+                    <button class="dark_product_cart_btn">Add to Cart</button>
+                  </div>
+                </div>
+
+                <div class="swiper-slide">
+                  <div class="dark_product_card">
+                    <div class="dark_product_img" style="--a:#8e2c3c;--b:#c58a78;--c:#e3b562;--d:#2a0d12">
+                      <img src="image/bestsell/best-3.png" alt="Saanjh Maroon Banarasi">
+                      <span class="dark_product_badge">Bestseller</span>
+                      <button class="dark_product_wish" aria-label="Add to wishlist"></button>
+                    </div>
+                    <div class="dark_product_info">
+                      <div class="dark_product_rate"><span class="dark_product_stars">★★★★★</span><span>4.7</span></div>
+                      <div class="dark_product_name">Saanjh Maroon Banarasi</div>
+                      <div class="dark_product_price">₹24,500<s>₹29,400</s></div>
+                    </div>
+                    <button class="dark_product_cart_btn">Add to Cart</button>
+                  </div>
+                </div>
+
+                <div class="swiper-slide">
+                  <div class="dark_product_card">
+                    <div class="dark_product_img" style="--a:#c81e2b;--b:#e8662f;--c:#f4a540;--d:#3b1810">
+                      <img src="image/bestsell/best-4.png" alt="Padma Wedding Silk">
+                      <button class="dark_product_wish" aria-label="Add to wishlist"></button>
+                    </div>
+                    <div class="dark_product_info">
+                      <div class="dark_product_rate"><span class="dark_product_stars">★★★★★</span><span>4.8</span></div>
+                      <div class="dark_product_name">Padma Wedding Silk</div>
+                      <div class="dark_product_price">₹26,800<s>₹32,160</s></div>
+                    </div>
+                    <button class="dark_product_cart_btn">Add to Cart</button>
+                  </div>
+                </div>
+
+                <div class="swiper-slide">
+                  <div class="dark_product_card">
+                    <div class="dark_product_img" style="--a:#d6477d;--b:#f2a1b9;--c:#fbd3c0;--d:#7a2a45">
+                      <img src="image/bestsell/best-5.png" alt="Ruhani Temple Silk">
+                      <button class="dark_product_wish" aria-label="Add to wishlist"></button>
+                    </div>
+                    <div class="dark_product_info">
+                      <div class="dark_product_rate"><span class="dark_product_stars">★★★★★</span><span>4.3</span></div>
+                      <div class="dark_product_name">Ruhani Temple Silk</div>
+                      <div class="dark_product_price">₹15,400<s>₹18,480</s></div>
+                    </div>
+                    <button class="dark_product_cart_btn">Add to Cart</button>
+                  </div>
+                </div>
+
+                <div class="swiper-slide">
+                  <div class="dark_product_card">
+                    <div class="dark_product_img" style="--a:#5a1230;--b:#a8553f;--c:#e2b96a;--d:#1d0a10">
+                      <img src="image/bestsell/best-6.png" alt="Mehr Royal Zari">
+                      <span class="dark_product_badge">Bestseller</span>
+                      <button class="dark_product_wish" aria-label="Add to wishlist"></button>
+                    </div>
+                    <div class="dark_product_info">
+                      <div class="dark_product_rate"><span class="dark_product_stars">★★★★★</span><span>4.9</span></div>
+                      <div class="dark_product_name">Mehr Royal Zari</div>
+                      <div class="dark_product_price">₹31,500<s>₹37,800</s></div>
+                    </div>
+                    <button class="dark_product_cart_btn">Add to Cart</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TREND OF THE DAY (rows) ============ -->
+  <!-- ===== SLIDER 1 : Trend of the Day  (Left → Right) ===== -->
+  <section class="rowcard_section">
+    <h2 class="rowcard_heading">Trend of the Day</h2>
+
+    <div class="swiper trend_slider">
+      <div class="swiper-wrapper" id="trendWrapper">
+
+        <!-- ===== CARD (copy-paste korle notun card hobe) ===== -->
+        <div class="swiper-slide">
+          <div class="rowcard">
+            <div class="rowcard_img" style="--a:#7a1230;--b:#c8893a;--c:#2c0a12">
+              <!-- IMAGE: comment tule apnar image path din -->
+              <img src="image/bestsell/best-6.png" alt="Maroon Zari Kanjivaram">
+            </div>
+            <div class="rowcard_body">
+
+              <div class="rowcard_name">Maroon Zari Kanjivaram</div>
+              <div class="rowcard_qty">
+                <button class="rowcard_qty_btn" data-step="-1">−</button>
+                <span class="rowcard_qty_val">1</span>
+                <button class="rowcard_qty_btn" data-step="1">+</button>
+              </div>
+              <div class="rowcard_bottom">
+                <span class="rowcard_price">₹19,500</span>
+                <button class="rowcard_cart" aria-label="Add to cart"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="rowcard">
+            <div class="rowcard_img" style="--a:#8c1c2c;--b:#d9a85a;--c:#3a0d18">
+              <img src="image/bestsell/best-5.png" alt="Royal Banarasi Silk">
+            </div>
+            <div class="rowcard_body">
+              <div class="rowcard_name">Royal Banarasi Silk</div>
+              <div class="rowcard_qty">
+                <button class="rowcard_qty_btn" data-step="-1">−</button>
+                <span class="rowcard_qty_val">1</span>
+                <button class="rowcard_qty_btn" data-step="1">+</button>
+              </div>
+              <div class="rowcard_bottom">
+                <span class="rowcard_price">₹24,500</span>
+                <button class="rowcard_cart" aria-label="Add to cart"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="rowcard">
+            <div class="rowcard_img" style="--a:#d98a12;--b:#f1be5c;--c:#7a3a10">
+              <img src="image/bestsell/best-3.png" alt="Kesar Festive Silk">
+            </div>
+            <div class="rowcard_body">
+              <div class="rowcard_name">Kesar Festive Silk</div>
+              <div class="rowcard_qty">
+                <button class="rowcard_qty_btn" data-step="-1">−</button>
+                <span class="rowcard_qty_val">1</span>
+                <button class="rowcard_qty_btn" data-step="1">+</button>
+              </div>
+              <div class="rowcard_bottom">
+                <span class="rowcard_price">₹13,800</span>
+                <button class="rowcard_cart" aria-label="Add to cart"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="rowcard">
+            <div class="rowcard_img" style="--a:#c2185b;--b:#f08fb0;--c:#5a0f30">
+              <img src="image/bestsell/best-4.png" alt="Rani Pink Tissue">
+            </div>
+            <div class="rowcard_body">
+              <div class="rowcard_name">Rani Pink Tissue</div>
+              <div class="rowcard_qty">
+                <button class="rowcard_qty_btn" data-step="-1">−</button>
+                <span class="rowcard_qty_val">1</span>
+                <button class="rowcard_qty_btn" data-step="1">+</button>
+              </div>
+              <div class="rowcard_bottom">
+                <span class="rowcard_price">₹15,200</span>
+                <button class="rowcard_cart" aria-label="Add to cart"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="rowcard">
+            <div class="rowcard_img" style="--a:#14604a;--b:#d9b86a;--c:#0b2e24">
+              <img src="image/bestsell/best-5.png" alt="Emerald Zari Kanjivaram">
+            </div>
+            <div class="rowcard_body">
+              <div class="rowcard_name">Emerald Zari Kanjivaram</div>
+              <div class="rowcard_qty">
+                <button class="rowcard_qty_btn" data-step="-1">−</button>
+                <span class="rowcard_qty_val">1</span>
+                <button class="rowcard_qty_btn" data-step="1">+</button>
+              </div>
+              <div class="rowcard_bottom">
+                <span class="rowcard_price">₹18,900</span>
+                <button class="rowcard_cart" aria-label="Add to cart"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="rowcard">
+            <div class="rowcard_img" style="--a:#1d2358;--b:#d9b36a;--c:#0b0d26">
+              <img src="image/bestsell/best-6.png" alt="Midnight Gold Banarasi">
+            </div>
+            <div class="rowcard_body">
+              <div class="rowcard_name">Midnight Gold Banarasi</div>
+              <div class="rowcard_qty">
+                <button class="rowcard_qty_btn" data-step="-1">−</button>
+                <span class="rowcard_qty_val">1</span>
+                <button class="rowcard_qty_btn" data-step="1">+</button>
+              </div>
+              <div class="rowcard_bottom">
+                <span class="rowcard_price">₹27,900</span>
+                <button class="rowcard_cart" aria-label="Add to cart"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDER 2 : Seasonal Special  (Right → Left) ===== -->
+  <section class="rowcard_section">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-12">
+          <h2 class="rowcard_heading">Seasonal Special</h2>
+
+          <div class="swiper season_slider">
+            <div class="swiper-wrapper" id="seasonWrapper">
+
+              <div class="swiper-slide">
+                <div class="rowcard">
+                  <div class="rowcard_img" style="--a:#9b111e;--b:#e7c27d;--c:#3b0a10">
+                    <img src="image/bestsell/best-1.png" alt="Crimson Bridal Silk">
+                  </div>
+                  <div class="rowcard_body">
+                    <div class="rowcard_name">Crimson Bridal Silk</div>
+                    <div class="rowcard_qty">
+                      <button class="rowcard_qty_btn" data-step="-1">−</button>
+                      <span class="rowcard_qty_val">1</span>
+                      <button class="rowcard_qty_btn" data-step="1">+</button>
+                    </div>
+                    <div class="rowcard_bottom">
+                      <span class="rowcard_price">₹31,500</span>
+                      <button class="rowcard_cart" aria-label="Add to cart"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="rowcard">
+                  <div class="rowcard_img" style="--a:#7b3fa0;--b:#f0aed4;--c:#2c1236">
+                    <img src="image/bestsell/best-2.png" alt="Noor Wedding Silk">
+                  </div>
+                  <div class="rowcard_body">
+                    <div class="rowcard_name">Noor Wedding Silk</div>
+                    <div class="rowcard_qty">
+                      <button class="rowcard_qty_btn" data-step="-1">−</button>
+                      <span class="rowcard_qty_val">1</span>
+                      <button class="rowcard_qty_btn" data-step="1">+</button>
+                    </div>
+                    <div class="rowcard_bottom">
+                      <span class="rowcard_price">₹19,600</span>
+                      <button class="rowcard_cart" aria-label="Add to cart"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="rowcard">
+                  <div class="rowcard_img" style="--a:#ee7a5c;--b:#ffd5a0;--c:#6e2a1a">
+                    <img src="image/bestsell/best-3.png" alt="Aarunya Peach Kanjivaram">
+                  </div>
+                  <div class="rowcard_body">
+                    <div class="rowcard_name">Aarunya Peach Kanjivaram</div>
+                    <div class="rowcard_qty">
+                      <button class="rowcard_qty_btn" data-step="-1">−</button>
+                      <span class="rowcard_qty_val">1</span>
+                      <button class="rowcard_qty_btn" data-step="1">+</button>
+                    </div>
+                    <div class="rowcard_bottom">
+                      <span class="rowcard_price">₹18,900</span>
+                      <button class="rowcard_cart" aria-label="Add to cart"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="rowcard">
+                  <div class="rowcard_img" style="--a:#1f5f8b;--b:#f3c987;--c:#16303d">
+                    <img src="image/bestsell/best-4.png" alt="Vasudha Brocade">
+                  </div>
+                  <div class="rowcard_body">
+                    <div class="rowcard_name">Vasudha Brocade</div>
+                    <div class="rowcard_qty">
+                      <button class="rowcard_qty_btn" data-step="-1">−</button>
+                      <span class="rowcard_qty_val">1</span>
+                      <button class="rowcard_qty_btn" data-step="1">+</button>
+                    </div>
+                    <div class="rowcard_bottom">
+                      <span class="rowcard_price">₹22,400</span>
+                      <button class="rowcard_cart" aria-label="Add to cart"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="rowcard">
+                  <div class="rowcard_img" style="--a:#c81e2b;--b:#f4a540;--c:#3b1810">
+                    <img src="image/bestsell/best-5.png" alt="Padma Wedding Silk">
+                  </div>
+                  <div class="rowcard_body">
+                    <div class="rowcard_name">Padma Wedding Silk</div>
+                    <div class="rowcard_qty">
+                      <button class="rowcard_qty_btn" data-step="-1">−</button>
+                      <span class="rowcard_qty_val">1</span>
+                      <button class="rowcard_qty_btn" data-step="1">+</button>
+                    </div>
+                    <div class="rowcard_bottom">
+                      <span class="rowcard_price">₹26,800</span>
+                      <button class="rowcard_cart" aria-label="Add to cart"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="rowcard">
+                  <div class="rowcard_img" style="--a:#5a1230;--b:#e2b96a;--c:#1d0a10">
+                    <img src="image/bestsell/best-6.png" alt="Mehr Royal Zari">
+                  </div>
+                  <div class="rowcard_body">
+                    <div class="rowcard_name">Mehr Royal Zari</div>
+                    <div class="rowcard_qty">
+                      <button class="rowcard_qty_btn" data-step="-1">−</button>
+                      <span class="rowcard_qty_val">1</span>
+                      <button class="rowcard_qty_btn" data-step="1">+</button>
+                    </div>
+                    <div class="rowcard_bottom">
+                      <span class="rowcard_price">₹31,500</span>
+                      <button class="rowcard_cart" aria-label="Add to cart"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCT SPOTLIGHT ============ -->
+  <section class="section spotlight" id="spotlight">
+    <div class="container-fluid px-4 px-xl-5">
+      <div class="row align-items-center g-4">
+
+        <!-- ===== LEFT : THUMBNAILS (click korle slide bodlay) ===== -->
+        <div class="col-lg-2 d-none d-lg-block">
+          <span class="hand">Change look ↓</span>
+          <div class="thumbs" id="thumbs">
+            <!-- data-i = slide-er number (0 theke) -->
+            <button class="on" data-i="0"><img src="image/products/pro-1.png" alt="Rosé look"
+                onerror="this.remove()"></button>
+            <button data-i="1"><img src="image/products/pro-2.png" alt="Ruby look" onerror="this.remove()"></button>
+            <button data-i="2"><img src="image/products/pro-3.png" alt="Champagne look"
+                onerror="this.remove()"></button>
+          </div>
+        </div>
+
+        <!-- ===== CENTER : PRODUCT IMAGE SLIDER ===== -->
+        <div class="col-lg-5 text-center position-relative">
+          <div class="swiper spotSwiper">
+            <div class="swiper-wrapper" id="spotWrap">
+
+              <!-- SLIDE 1.  data-* = ei slide-e ashle dan-er text bodlabe -->
+              <div class="swiper-slide" data-name="Rosé Embroidered" data-price="₹21,600" data-color="Rose"
+                data-desc="A sheer rosé net scattered with tonal floral embroidery and a slim zari edge. Worn over a fitted sequin blouse, it is made for evenings that begin late.">
+                <div class="spot-img" style="--a:#f3b6c8;--b:#fde4ea;--c:#b04468">
+                  <img src="image/products/pro-1.png" alt="Rosé Embroidered saree" onerror="this.remove()">
+                </div>
+              </div>
+
+              <!-- SLIDE 2 -->
+              <div class="swiper-slide" data-name="Ruby Silk Zari" data-price="₹26,800" data-color="Wine"
+                data-desc="Rich ruby Banarasi silk with a broad gold zari border and woven motifs across the pallu. A true bridal heirloom piece.">
+                <div class="spot-img" style="--a:#c9778a;--b:#e9a45f;--c:#6b2a3e">
+                  <img src="image/products/pro-2.png" alt="Ruby Silk Zari saree" onerror="this.remove()">
+                </div>
+              </div>
+
+              <!-- SLIDE 3 -->
+              <div class="swiper-slide" data-name="Champagne Organza" data-price="₹16,800" data-color="Sand"
+                data-desc="Sheer champagne organza with fine gold scalloped edges and delicate floral cutwork. Effortlessly elegant for day events.">
+                <div class="spot-img" style="--a:#f2e6c4;--b:#fbf4de;--c:#c9a24a">
+                  <img src="image/products/pro-3.png" alt="Champagne Organza saree" onerror="this.remove()">
+                </div>
+              </div>
+
+            </div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+          </div>
+        </div>
+
+        <!-- ===== RIGHT : DETAILS (apnar original HTML, shudhu swatches static kora) ===== -->
+        <div class="col-lg-5">
+          <div class="d-flex gap-3 link-sm mb-2"><span>Shop all sarees →</span></div>
+          <div class="stars">★★★★★ <span>4.7 (118 Reviews)</span></div>
+          <h2 class="prod-name" id="spName">Rosé Embroidered</h2>
+          <div class="prod-price" id="spPrice">₹21,600</div>
+          <p class="muted small mt-3" id="spDesc" style="color:var(--muted)">A sheer rosé net scattered with tonal
+            floral embroidery and a slim
+            zari edge. Worn over a fitted sequin blouse, it is made for evenings that begin late.</p>
+
+          <div class="feat-row">
+            <span><i class="bi bi-flower1"></i> Soft French net</span>
+            <span><i class="bi bi-wind"></i> Sheer &amp; fluid drape</span>
+            <span><i class="bi bi-gem"></i> Zari edging</span>
+          </div>
+
+          <p class="label">Select blouse size</p>
+          <div class="sizes" id="sizes">
+            <button>S</button><button class="on">M</button><button>L</button><button>XL</button><button>2XL</button>
+          </div>
+
+          <p class="label">Select colour — <b id="colorName">Rose</b></p>
+          <!-- data-n = colour-er naam, data-slide = click korle kon slide-e jabe -->
+          <div class="swatches" id="swatches">
+            <button data-n="Sand" data-slide="2" style="background:#e3d3a3" aria-label="Sand"></button>
+            <button class="on" data-n="Rose" data-slide="0" style="background:#f0a0b8" aria-label="Rose"></button>
+            <button data-n="Wine" data-slide="1" style="background:#8c0f2e" aria-label="Wine"></button>
+          </div>
+
+          <button class="add-cart" id="addCart"><span>Add to cart</span> <i
+              class="bi bi-arrow-right-circle-fill"></i></button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ============ EDITS FOR EVERY OCCASION ============ -->
+  <div class="container-fluid px-4 px-md-5">
+
+    <!-- Section Header -->
+    <div class="section-header">
+      <h2 class="title-main">Edits For</h2>
+      <h4 class="title-script">every occasion</h4>
+      <a href="#" class="view-all-link">View All &rarr;</a>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="row g-3 g-md-4">
+
+      <!-- Card 1 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="edit-card">
+          <img src="image/editfor/new-t-1.png" alt="The Wedding Edit">
+          <div class="card-content">
+            <h4 class="card-title">The Wedding Edit</h4>
+            <a href="#" class="card-btn">Explore Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="edit-card">
+          <img src="image/editfor/new-t-2.png" alt="Heritage Weaves">
+          <div class="card-content">
+            <h4 class="card-title">Heritage Weaves</h4>
+            <a href="#" class="card-btn">Explore Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="edit-card">
+          <img src="image/editfor/new-t-3.png" alt="Everyday Grace">
+          <div class="card-content">
+            <h4 class="card-title">Everyday Grace</h4>
+            <a href="#" class="card-btn">Explore Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="edit-card">
+          <img src="image/editfor/new-t-4.png" alt="Private Soirée">
+          <div class="card-content">
+            <h4 class="card-title">Private Soirée</h4>
+            <a href="#" class="card-btn">Explore Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ STORIES (tabs + big cards) ============ -->
+  <section class="section stories">
+    <div class="container-fluid px-4 px-xl-5">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-12">
+            <div class="gallery-container">
+              <div class="panel active" style="background-image: url('image/gallery/gal-1.png');">
+                <div class="content">
+                  <h2>Worth your ancestors</h2> 
+                  <p>Woven silks, in motion</p>
+                </div>
+              </div>
+
+
+              <div class="panel hover_slider" style="background-image: url('image/gallery/gal-2.png');"></div>
+              <div class="panel hover_slider" style="background-image: url('image/gallery/gal-3.png');"></div>
+              <div class="panel hover_slider" style="background-image: url('image/gallery/gal-4.png');"></div>
+              <div class="panel hover_slider" style="background-image: url('image/gallery/gal-5.png');"></div>
+              <div class="panel hover_slider" style="background-image: url('image/gallery/gal-6.png');"></div>
+              <div class="panel hover_slider" style="background-image: url('image/gallery/gal-7.png');"></div>
+            </div>
+          </div>
+
+        </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ LATEST TRENDS ============ -->
+  <section class="latest_section">
+    <div class="latest_grid">
+
+      <!-- ===== LEFT : HEADING ===== -->
+      <div class="latest_left">
+        <span class="latest_pill">New Season</span>
+        <h2 class="latest_heading">Latest<br>Trends</h2>
+        <p class="latest_sub">Ornate bridal &amp; festive weaves</p>
+        <a href="#" class="latest_btn">Shop Now</a>
+      </div>
+
+      <!-- ===== CENTER : CARDS SWIPER ===== -->
+      <div class="latest_center">
+        <div class="swiper latest_swiper">
+          <div class="swiper-wrapper">
+
+            <!-- ===== SLIDE (copy-paste korle notun card hobe; ekta info block-o add korben) ===== -->
+            <div class="swiper-slide">
+              <div class="latest_photo" style="--a:#b3195f;--b:#e8a0b8;--c:#3d1a2c">
+                <!-- IMAGE: comment tule apnar image path din -->
+                <img src="image/letast/letast-1.png" alt="Magenta and Sage Duo">
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="latest_photo" style="--a:#14604a;--b:#d9b86a;--c:#0b2a20">
+                <img src="image/letast/letast-2.png" alt="Emerald Gold Kanjivaram">
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="latest_photo" style="--a:#7a1230;--b:#e3b562;--c:#2a0d12">
+                <img src="image/letast/letast-3.png" alt="Maroon Zari Banarasi">
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="latest_photo" style="--a:#1d2358;--b:#d9b36a;--c:#0b0d26">
+                <img src="image/letast/letast-4.png" alt="Midnight Gold">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="latest_controls">
+          <button class="latest_arrow latest_prev" aria-label="Previous">
+            <svg viewBox="0 0 24 24">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <div class="latest_counter"><b class="latest_current">01</b> <span>/ <span
+                class="latest_total">04</span></span></div>
+          <button class="latest_arrow latest_next" aria-label="Next">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== RIGHT : INFO (slide-er sathe change hoy; slide-er sonkhya = info-r sonkhya) ===== -->
+      <div class="latest_info_wrap">
+
+        <div class="latest_info active">
+          <p class="latest_info_label">Colour the Range</p>
+          <h3 class="latest_info_title">Magenta &amp; Sage Duo</h3>
+          <p class="latest_info_desc">A vivid magenta silk paired with a soft sage drape, finished with a fine zari
+            border for festive evenings.</p>
+          <ul class="latest_list">
+            <li><span>Fabric</span><span>Banarasi Silk</span></li>
+            <li><span>Occasion</span><span>Wedding &amp; Festive</span></li>
+            <li><span>Colour</span><span>Magenta, Sage</span></li>
+            <li><span>From</span><span>₹14,900</span></li>
+          </ul>
+          <a href="#" class="latest_link">View Collection →</a>
+        </div>
+
+        <div class="latest_info">
+          <p class="latest_info_label">Colour the Range</p>
+          <h3 class="latest_info_title">Emerald Gold Kanjivaram</h3>
+          <p class="latest_info_desc">Deep emerald temple-border Kanjivaram with a rich gold pallu, woven the
+            traditional way.</p>
+          <ul class="latest_list">
+            <li><span>Fabric</span><span>Kanjivaram Silk</span></li>
+            <li><span>Occasion</span><span>Bridal</span></li>
+            <li><span>Colour</span><span>Emerald, Gold</span></li>
+            <li><span>From</span><span>₹18,900</span></li>
+          </ul>
+          <a href="#" class="latest_link">View Collection →</a>
+        </div>
+
+        <div class="latest_info">
+          <p class="latest_info_label">Colour the Range</p>
+          <h3 class="latest_info_title">Maroon Zari Banarasi</h3>
+          <p class="latest_info_desc">Classic maroon Banarasi with dense zari butis and an heirloom-style border. A
+            timeless wedding pick.</p>
+          <ul class="latest_list">
+            <li><span>Fabric</span><span>Pure Silk</span></li>
+            <li><span>Occasion</span><span>Wedding</span></li>
+            <li><span>Colour</span><span>Maroon, Gold</span></li>
+            <li><span>From</span><span>₹24,500</span></li>
+          </ul>
+          <a href="#" class="latest_link">View Collection →</a>
+        </div>
+
+        <div class="latest_info">
+          <p class="latest_info_label">Colour the Range</p>
+          <h3 class="latest_info_title">Midnight Gold</h3>
+          <p class="latest_info_desc">Midnight blue silk lit up by gold zari work. Elegant, rich and perfect for evening
+            celebrations.</p>
+          <ul class="latest_list">
+            <li><span>Fabric</span><span>Silk Brocade</span></li>
+            <li><span>Occasion</span><span>Evening &amp; Party</span></li>
+            <li><span>Colour</span><span>Navy, Gold</span></li>
+            <li><span>From</span><span>₹27,900</span></li>
+          </ul>
+          <a href="#" class="latest_link">View Collection →</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <footer class="drift_footer">
+
+    <div class="drift_footer_stage">
+
+      <!-- FOOTER IMAGE: apnar image-ta "images/footer-banner.jpg" naam-e save korun
+         (ba nijer path/naam diye src bodle din) -->
+      <img class="drift_footer_bg" src="image/footer_bg.png" alt="Women in festive sarees with flowing red fabric">
+
+      <div class="drift_footer_inner">
+        <div class="drift_footer_top">
+
+          <!-- Brand -->
+          <div class="drift_footer_brandbox">
+            <h2 class="drift_footer_brand">Trends</h2>
+            <p class="drift_footer_tagline">Handwoven silks, draped in heritage.<br>Made for every celebration.</p>
+          </div>
+
+          <!-- Shop -->
+          <div>
+            <h5 class="drift_footer_title">Shop</h5>
+            <ul class="drift_footer_links">
+              <li><a href="#">Sarees</a></li>
+              <li><a href="#">Lehengas</a></li>
+              <li><a href="#">Salwar Suits</a></li>
+              <li><a href="#">Bridal Edit</a></li>
+              <li><a href="#">New Arrivals</a></li>
+            </ul>
+          </div>
+
+          <!-- Help -->
+          <div>
+            <h5 class="drift_footer_title">Help</h5>
+            <ul class="drift_footer_links">
+              <li><a href="#">Track Order</a></li>
+              <li><a href="#">Shipping</a></li>
+              <li><a href="#">Returns &amp; Exchange</a></li>
+              <li><a href="#">Size Guide</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Brand -->
+          <div>
+            <h5 class="drift_footer_title">Brand</h5>
+            <ul class="drift_footer_links">
+              <li><a href="#">Our Story</a></li>
+              <li><a href="#">Craftsmanship</a></li>
+              <li><a href="#">Find a Store</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="drift_footer_newsletter">
+            <h5 class="drift_footer_title">Stay Inspired</h5>
+            <p class="drift_footer_text">Join our list for new drops, styling ideas and early access to festive
+              collections.</p>
+            <form class="drift_footer_form" action="#" method="post">
+              <input type="email" class="drift_footer_input" name="email" placeholder="Enter your email"
+                aria-label="Email address" required>
+              <button type="submit" class="drift_footer_submit">Subscribe</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="drift_footer_bar">
+      <span>© 2026 Drift. All rights reserved.</span>
+      <div class="drift_footer_legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Shipping Policy</a>
+      </div>
+      <div class="drift_footer_social">
+        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+        <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      </div>
+    </div>
+
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

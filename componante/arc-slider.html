@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saree Arc Slider</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --burgundy:#5a0f22; --gold:#d4a24c; --cream:#f6ecd9;
+  }
+  body{ background:var(--cream); font-family: Georgia, 'Times New Roman', serif; }
+
+  .hero{
+    background: radial-gradient(circle at 50% 0%, #fff7e6 0%, var(--cream) 60%, #ead9b8 100%);
+    padding: 60px 0 0;
+    overflow:hidden;
+  }
+  .hero h2{ color:var(--burgundy); letter-spacing:.5px; }
+  .hero p{ color:#7a5a3a; }
+  .btn-gold{ background:var(--burgundy); color:var(--cream); border:1px solid var(--gold); padding:.7rem 2rem; border-radius:0; letter-spacing:1px; }
+  .btn-gold:hover{ background:var(--gold); color:var(--burgundy); }
+
+  /* ---------- ARC STAGE ---------- */
+  .arc-stage{
+    position:relative;
+    width:100%;
+    height:560px;
+    overflow:hidden;
+    margin-top:30px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .arc-card{
+    position:absolute;
+    top:30px;
+    left:50%;
+    width:230px;
+    height:340px;
+    margin-left:-115px;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 18px 40px rgba(60,10,20,.28);
+    will-change:transform, opacity;
+    backface-visibility:hidden;
+    cursor:pointer;
+    background-size:cover;
+    background-position:center;
+  }
+  .arc-card::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(30,0,10,.78) 100%);
+  }
+  .arc-card .meta{
+    position:absolute; left:16px; right:16px; bottom:16px; z-index:2; color:#fff;
+  }
+  .arc-card .meta h6{ margin:0 0 4px; font-size:1rem; font-weight:600; }
+  .arc-card .meta span{
+    display:inline-block; font-size:.7rem; padding:2px 10px; border-radius:20px;
+    background:var(--gold); color:var(--burgundy); font-weight:700; font-family:system-ui,sans-serif;
+  }
+
+  @media (max-width:576px){
+    .arc-stage{ height:470px; }
+    .arc-card{ width:180px; height:280px; margin-left:-90px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero text-center">
+  <div class="container">
+    <h2 class="display-5 mb-2">Heritage Woven in Gold</h2>
+    <p class="mb-4">The new silk saree collection</p>
+    <a href="#" class="btn btn-gold">SHOP NOW</a>
+  </div>
+
+  <!-- Half-circle auto-loop slider -->
+  <div class="arc-stage" id="arcStage"></div>
+</section>
+
+<script>
+/* ============ CONFIG ============ */
+const products = [
+  { name:"Aurora Banarasi",   tag:"Silk",    img:"", grad:["#7a1230","#c8893a"] },
+  { name:"Kanjivaram Royal",  tag:"Pure Silk",img:"", grad:["#8c1c2c","#e0b25a"] },
+  { name:"Maroon Zari",       tag:"Zari",    img:"", grad:["#4b0c1c","#b8742b"] },
+  { name:"Emerald Festive",   tag:"Festive", img:"", grad:["#14604a","#d9b86a"] },
+  { name:"Rani Pink Silk",    tag:"New",     img:"", grad:["#c2185b","#f4b6c8"] },
+  { name:"Crimson Bridal",    tag:"Bridal",  img:"", grad:["#9b111e","#e7c27d"] },
+  { name:"Saffron Tissue",    tag:"Tissue",  img:"", grad:["#d97706","#fde3a7"] },
+  { name:"Midnight Gold",     tag:"Premium", img:"", grad:["#1e1b4b","#d4a24c"] },
+];
+/* products[i].img e apnar image URL boshan, jemon: "images/saree1.jpg" */
+
+const REPEAT = 2;            // total cards = products * REPEAT (arc fill korar jonno)
+const STEP_DEG = 13;         // duita card-er majher angle
+const SPEED = 7;             // degrees per second (auto loop speed)
+const FADE_START = 62;       // ei angle-er pore card fade hobe
+const FADE_END = 92;
+
+/* ============ BUILD ============ */
+const stage = document.getElementById('arcStage');
+const cards = [];
+const list = [];
+for(let r=0;r<REPEAT;r++) products.forEach(p=>list.push(p));
+const N = list.length;
+const TOTAL = N * STEP_DEG;   // full cycle angle (must be > 2*FADE_END for seamless)
+
+list.forEach(p=>{
+  const el = document.createElement('div');
+  el.className = 'arc-card';
+  el.style.backgroundImage = p.img
+    ? `url('${p.img}')`
+    : `linear-gradient(160deg, ${p.grad[0]}, ${p.grad[1]})`;
+  el.innerHTML = `<div class="meta"><h6>${p.name}</h6><span>${p.tag}</span></div>`;
+  stage.appendChild(el);
+  cards.push(el);
+});
+
+/* ============ ARC LOGIC ============ */
+let R = 1000;
+function setRadius(){
+  R = Math.max(520, Math.min(1100, window.innerWidth * 0.8));
+  const h = cards[0].offsetHeight;
+  // rotation center card-er niche R distance e -> card gulo arc-e boshe
+  cards.forEach(c => c.style.transformOrigin = `50% ${R}px`);
+}
+setRadius();
+window.addEventListener('resize', setRadius);
+
+let offset = 0, last = performance.now(), paused = false;
+
+function frame(now){
+  const dt = Math.min(0.05, (now - last)/1000);
+  last = now;
+  if(!paused) offset = (offset + SPEED*dt) % TOTAL;
+
+  for(let i=0;i<N;i++){
+    // wrap angle into [-TOTAL/2, TOTAL/2) => seamless infinite loop
+    let a = ((i*STEP_DEG - offset) % TOTAL + TOTAL) % TOTAL;
+    if(a > TOTAL/2) a -= TOTAL;
+
+    const abs = Math.abs(a);
+    let op = 1;
+    if(abs > FADE_START) op = Math.max(0, 1 - (abs-FADE_START)/(FADE_END-FADE_START));
+
+    const el = cards[i];
+    el.style.transform = `rotate(${a}deg)`;
+    el.style.opacity = op;
+    el.style.zIndex = 1000 - Math.round(abs*5);
+    el.style.visibility = op === 0 ? 'hidden' : 'visible';
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* hover korle pause, chhere dile abar cholbe */
+stage.addEventListener('mouseenter', ()=> paused = true);
+stage.addEventListener('mouseleave', ()=> paused = false);
+</script>
+</body>
+</html>

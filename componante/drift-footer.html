@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Footer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  body{ margin:0; font-family:'Inter',system-ui,sans-serif; background:#fff; }
+  .page_demo{ height:260px; display:grid; place-items:center; color:#9a9086; font-size:.9rem; }
+
+  /* ============ FOOTER (seam to seam) ============ */
+  .drift_footer{
+    --df-gutter:clamp(18px, 4.5vw, 80px);
+    --df-wine:#7a1230;
+    --df-ink:#4a0b1e;
+    --df-cream:#f6ecd9;
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    color:var(--df-ink);
+    background:linear-gradient(180deg,#fbeee6 0%,#f4cdbb 42%,#d98f6c 100%);
+  }
+
+  /* background image: nijer banner image src-e din (models + saree photo) */
+  .drift_footer_bg{
+    position:absolute; left:0; right:0; bottom:54px;   /* bottom bar-er upore */
+    width:100%; height:62%; object-fit:cover; object-position:center bottom; z-index:0;
+  }
+  /* image na thakle fallback: golden warm glow */
+  .drift_footer_glow{
+    position:absolute; left:0; right:0; bottom:0; height:70%; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse at 25% 100%, rgba(200,30,45,.35), transparent 55%),
+      radial-gradient(ellipse at 75% 100%, rgba(240,170,60,.45), transparent 55%);
+  }
+  /* flowing red fabric decoration (bame) */
+  .drift_footer_fabric{
+    position:absolute; left:-2%; bottom:70px; width:34%; max-width:520px; z-index:1; pointer-events:none; opacity:.9;
+  }
+  /* upor-er text pora jay, tai halka fade */
+  .drift_footer_fade{
+    position:absolute; inset:0 0 auto 0; height:55%; z-index:1; pointer-events:none;
+    background:linear-gradient(180deg, rgba(251,238,230,.92) 0%, rgba(251,238,230,0) 100%);
+  }
+
+  .drift_footer_inner{
+    position:relative; z-index:2;
+    padding:70px var(--df-gutter) 0;
+  }
+
+  /* ---- top: brand + columns ---- */
+  .drift_footer_top{
+    display:grid;
+    grid-template-columns:1.35fr 1fr 1fr 1fr 1.5fr;
+    gap:clamp(20px,3vw,48px);
+    align-items:start;
+  }
+  .drift_footer_brand{
+    font-family:'Cormorant Garamond',serif; font-weight:700; text-transform:uppercase;
+    font-size:clamp(3.6rem,8.5vw,8.5rem); line-height:.85; letter-spacing:2px;
+    color:var(--df-wine); margin:0 0 14px;
+  }
+  .drift_footer_tagline{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; line-height:1.4;
+    color:var(--df-ink); margin:0; max-width:320px;
+  }
+
+  .drift_footer_title{
+    font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.25rem; color:var(--df-wine);
+    margin:6px 0 14px; letter-spacing:.5px;
+  }
+  .drift_footer_links{ list-style:none; margin:0; padding:0; display:grid; gap:9px; }
+  .drift_footer_links a{
+    color:var(--df-ink); text-decoration:none; font-size:.88rem; position:relative; transition:color .2s, padding-left .25s;
+  }
+  .drift_footer_links a:hover{ color:var(--df-wine); padding-left:6px; }
+
+  .drift_footer_text{ font-size:.85rem; line-height:1.6; margin:0 0 14px; color:var(--df-ink); }
+  .drift_footer_form{ display:flex; gap:0; max-width:380px; }
+  .drift_footer_input{
+    flex:1; min-width:0; border:1px solid rgba(122,18,48,.35); border-right:0; background:rgba(255,255,255,.75);
+    padding:11px 14px; font-size:.85rem; outline:none; border-radius:2px 0 0 2px; color:var(--df-ink);
+  }
+  .drift_footer_input:focus{ border-color:var(--df-wine); background:#fff; }
+  .drift_footer_submit{
+    border:0; background:var(--df-wine); color:#fff; font-size:.75rem; font-weight:600; letter-spacing:1.5px;
+    text-transform:uppercase; padding:0 20px; cursor:pointer; border-radius:0 2px 2px 0; transition:background .25s;
+  }
+  .drift_footer_submit:hover{ background:#4a0b1e; }
+  .drift_footer_msg{ font-size:.78rem; margin:8px 0 0; min-height:1em; color:var(--df-wine); font-weight:500; }
+
+  /* image-er jonno jayga */
+  .drift_footer_space{ height:clamp(240px,30vw,420px); }
+
+  /* ---- bottom bar ---- */
+  .drift_footer_bar{
+    position:relative; z-index:3;
+    background:#3a0816; color:var(--df-cream);
+    padding:16px var(--df-gutter);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+    font-size:.78rem;
+  }
+  .drift_footer_bar a{ color:var(--df-cream); text-decoration:none; opacity:.85; }
+  .drift_footer_bar a:hover{ opacity:1; text-decoration:underline; }
+  .drift_footer_legal{ display:flex; gap:18px; flex-wrap:wrap; }
+  .drift_footer_social{ display:flex; gap:10px; }
+  .drift_footer_social a{
+    width:34px; height:34px; border:1px solid rgba(246,236,217,.4); border-radius:50%;
+    display:grid; place-items:center; font-size:.95rem; opacity:1; transition:all .25s;
+  }
+  .drift_footer_social a:hover{ background:var(--df-cream); color:#3a0816; text-decoration:none; }
+
+  /* ---- responsive ---- */
+  @media (max-width:1100px){
+    .drift_footer_top{ grid-template-columns:1fr 1fr 1fr; }
+    .drift_footer_brandbox{ grid-column:1 / -1; }
+    .drift_footer_newsletter{ grid-column:1 / -1; }
+  }
+  @media (max-width:640px){
+    .drift_footer_top{ grid-template-columns:1fr 1fr; }
+    .drift_footer_inner{ padding-top:50px; }
+    .drift_footer_fabric{ width:55%; }
+    .drift_footer_bar{ justify-content:center; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page_demo">( page content )</div>
+
+<!-- ====================== HTML ====================== -->
+<footer class="drift_footer">
+
+  <!-- BACKGROUND IMAGE: comment tule apnar banner image path din -->
+  <div class="drift_footer_glow"></div>
+  <!-- <img class="drift_footer_bg" src="images/footer-models.jpg" alt="Drift collection"> -->
+
+  <!-- flowing red fabric (decorative) -->
+  <svg class="drift_footer_fabric" viewBox="0 0 520 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="driftFabricGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e0243a"/>
+        <stop offset="1" stop-color="#8a1020"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 250 C90 140 170 300 270 190 C360 90 430 160 520 60 L520 120 C430 220 360 150 270 250 C170 360 90 210 0 330 Z" fill="url(#driftFabricGrad)" opacity=".85"/>
+    <path d="M0 300 C100 210 190 330 290 240 C380 160 450 210 520 140 L520 175 C450 250 380 200 290 285 C190 370 100 255 0 340 Z" fill="#c4182c" opacity=".55"/>
+  </svg>
+
+  <div class="drift_footer_fade"></div>
+
+  <div class="drift_footer_inner">
+    <div class="drift_footer_top">
+
+      <!-- Brand -->
+      <div class="drift_footer_brandbox">
+        <h2 class="drift_footer_brand">Drift</h2>
+        <p class="drift_footer_tagline">Handwoven silks, draped in heritage.<br>Made for every celebration.</p>
+      </div>
+
+      <!-- Shop -->
+      <div>
+        <h5 class="drift_footer_title">Shop</h5>
+        <ul class="drift_footer_links">
+          <li><a href="#">Sarees</a></li>
+          <li><a href="#">Lehengas</a></li>
+          <li><a href="#">Salwar Suits</a></li>
+          <li><a href="#">Bridal Edit</a></li>
+          <li><a href="#">New Arrivals</a></li>
+        </ul>
+      </div>
+
+      <!-- Help -->
+      <div>
+        <h5 class="drift_footer_title">Help</h5>
+        <ul class="drift_footer_links">
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns &amp; Exchange</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h5 class="drift_footer_title">Brand</h5>
+        <ul class="drift_footer_links">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Craftsmanship</a></li>
+          <li><a href="#">Find a Store</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="drift_footer_newsletter">
+        <h5 class="drift_footer_title">Stay Inspired</h5>
+        <p class="drift_footer_text">Join our list for new drops, styling ideas and early access to festive collections.</p>
+        <form class="drift_footer_form" id="driftFooterForm" novalidate>
+          <input type="email" class="drift_footer_input" id="driftFooterEmail" placeholder="Enter your email" aria-label="Email address">
+          <button type="submit" class="drift_footer_submit">Subscribe</button>
+        </form>
+        <p class="drift_footer_msg" id="driftFooterMsg"></p>
+      </div>
+
+    </div>
+
+    <!-- Image-er jonno khali jayga -->
+    <div class="drift_footer_space"></div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="drift_footer_bar">
+    <span>© <span id="driftFooterYear">2026</span> Drift. All rights reserved.</span>
+    <div class="drift_footer_legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Shipping Policy</a>
+    </div>
+    <div class="drift_footer_social">
+      <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+      <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+
+</footer>
+
+<!-- ====================== JAVASCRIPT ====================== -->
+<script>
+(function () {
+
+  const driftFooterForm  = document.getElementById('driftFooterForm');
+  const driftFooterEmail = document.getElementById('driftFooterEmail');
+  const driftFooterMsg   = document.getElementById('driftFooterMsg');
+  const driftFooterYear  = document.getElementById('driftFooterYear');
+
+  /* Bochor auto update */
+  driftFooterYear.textContent = new Date().getFullYear();
+
+  /* Newsletter subscribe */
+  driftFooterForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const value = driftFooterEmail.value.trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    if (!valid) {
+      driftFooterMsg.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    driftFooterMsg.textContent = 'Thank you for subscribing!';
+    driftFooterForm.reset();
+    setTimeout(function () { driftFooterMsg.textContent = ''; }, 3500);
+  });
+
+})();
+</script>
+</body>
+</html>
