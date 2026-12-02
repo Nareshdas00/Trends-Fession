@@ -2918,7 +2918,7 @@ a {
 
 .gallery-container {
   display: flex;
-  width: 90vw;
+  /* width: 90vw; */
   height: 80vh;
   gap: 10px;
 }
@@ -2987,7 +2987,7 @@ a {
   .gallery-container {
     flex-direction: column;
     height: 90vh;
-    width: 95vw;
+    /* width: 95vw; */
   }
 
   .panel {
@@ -2997,6 +2997,16 @@ a {
 
   .panel:hover {
     flex: 5;
+  }
+  .content h2{
+    font-size: 1.5rem;
+  }
+  .sec-title
+ {
+    font-size: 2.5rem;
+  }
+  .prod-name{
+    font-size: 1.6rem;
   }
 }
 
