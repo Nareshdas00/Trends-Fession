@@ -21,8 +21,20 @@
   <link href="style.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="is-loading">
+  <div class="pl2" id="preloader" role="status" aria-label="Loading">
+    <div class="pl2_wrap">
+      <div class="pl2_fabric" id="plFabric">
+        <div class="pl2_pull" id="plPull">
+          <div class="pl2_img"></div>
+        </div>
+      </div>
+      <div class="pl2_border" id="plBorder"></div>
+    </div>
 
+    <!-- brand lekha: na chaile ei div-ta delete korun ba class-e is-hidden din -->
+    <!-- <div class="pl2_brand" id="plBrand"><b>DRIFT</b><i>Draped in Stories</i></div> -->
+  </div>
   <!-- ============ ANNOUNCEMENT BAR ============ -->
   <div class="announce">
     <div class="container d-flex justify-content-center align-items-center gap-4 flex-wrap">

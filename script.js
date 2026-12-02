@@ -742,3 +742,99 @@ document.addEventListener("DOMContentLoaded", function () {
       window.addEventListener('scroll', measure, { passive: true });
       window.addEventListener('resize', measure);
     })();
+
+
+
+
+
+    //  ====================== PRELOADER JAVASCRIPT ====================== 
+    (function () {
+
+      /* ---------- settings ---------- */
+      var HOLD_MS = 1900;   // kapor minimum koto ms thakbe (page load hole-o)
+      var EXIT_MS = 1500;   // kapor soranor somoy
+      var SHOW_ONCE = false;  // true dile ek session-e shudhu prothombar
+
+      var pl = document.getElementById('preloader');
+      var fabric = document.getElementById('plFabric');
+      var border = document.getElementById('plBorder');
+      var pull = document.getElementById('plPull');
+      var W = innerWidth, H = innerHeight;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      try { if (SHOW_ONCE && sessionStorage.getItem('pl2Seen')) { pl.remove(); ready(); return; } } catch (e) { }
+
+      window.addEventListener('resize', function () { W = innerWidth; H = innerHeight; });
+
+      /* ---------- real page load + minimum hold ---------- */
+      var loaded = document.readyState === 'complete';
+      if (!loaded) window.addEventListener('load', function () { loaded = true; });
+      var t0 = performance.now();
+
+      (function wait() {
+        if (loaded && performance.now() - t0 >= (reduce ? 400 : HOLD_MS)) { exit(); return; }
+        requestAnimationFrame(wait);
+      })();
+
+      /* ---------- kapor-er wavy edge ---------- */
+      var easeInOut = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+
+      function draw(p, sec) {
+        if (p <= 0) { fabric.style.clipPath = 'none'; border.style.display = 'none'; return; }
+
+        var M = 160;                       // edge screen-er baire theke shuru/shesh hobe
+        var S = W * 0.26;                  // tirjok: nicher dik age sore (reference-er moto)
+        var B = Math.max(18, Math.min(38, W * 0.022));   // sona-li border-er width
+        var amp = Math.min(95, W * 0.065);   // dheu-er uchchota
+        var step = Math.max(10, Math.round(H / 80));
+
+        var fPts = ['0px ' + (-step) + 'px'];
+        var back = [];
+        for (var y = -step; y <= H + step; y += step) {
+          var x = (W + 2 * M + S) * (1 - p) - M - S * (y / H);
+          x += amp * (Math.sin(y * 0.011 + sec * 3.2) * 0.55
+            + Math.sin(y * 0.026 - sec * 2.1 + 1.3) * 0.30
+            + Math.sin(y * 0.052 + sec * 4.0) * 0.15);
+          fPts.push((x - B).toFixed(1) + 'px ' + y + 'px');
+          back.push((x).toFixed(1) + 'px ' + y + 'px');
+        }
+        fPts.push('0px ' + (H + step) + 'px');
+
+        /* border = (x-B) theke x porjonto patla patti */
+        var bPts = fPts.slice(1, fPts.length - 1).concat(back.reverse());
+
+        fabric.style.clipPath = 'polygon(' + fPts.join(',') + ')';
+        border.style.display = 'block';
+        border.style.clipPath = 'polygon(' + bPts.join(',') + ')';
+
+        /* kapor tane niye jaoar feel */
+        pull.style.transform = 'translateX(' + (-p * W * 0.2).toFixed(1) + 'px)';
+      }
+
+      /* ---------- exit ---------- */
+      function exit() {
+        try { sessionStorage.setItem('pl2Seen', '1'); } catch (e) { }
+        pl.classList.add('is-leaving');
+
+        if (reduce) {                                  // motion kom: shudhu fade
+          pl.style.transition = 'opacity .5s'; pl.style.opacity = '0';
+          setTimeout(function () { pl.remove(); }, 520); ready(); return;
+        }
+
+        var start = performance.now(), readyFired = false;
+        (function step(now) {
+          var k = Math.min(1, (now - start) / EXIT_MS);
+          draw(easeInOut(k), (now - start) / 1000);
+          if (!readyFired && k > 0.45) { readyFired = true; ready(); }   // website-er text aadhai shorle uthbe
+          if (k < 1) requestAnimationFrame(step);
+          else pl.remove();
+        })(start);
+      }
+
+      function ready() {
+        document.body.classList.remove('is-loading');
+        document.body.classList.add('is-ready');
+        document.dispatchEvent(new CustomEvent('preloader:done'));
+      }
+
+    })();

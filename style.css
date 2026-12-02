@@ -2796,6 +2796,27 @@ a {
     }
 }
 
+  /* ===================== NOTUN: tablet + mobile = scroll nei, video auto-play ===================== */
+  /* (JS-o ei ek-i breakpoint (1024px) use kore) */
+  @media (max-width: 1024px) {
+    .banner { height: 100vh; height: 100svh; }   /* lomba scroll-track lagbe na */
+    .progress { display: none; }
+  }
+  /* JS "reduce motion" dhorle-o ei class bosay */
+  .banner.is-auto { height: 100vh; height: 100svh; }
+  .banner.is-auto .progress { display: none; }
+
+  /* Mobile responsive (apnar ager CSS) */
+  @media (max-width: 767px) {
+    .overlay { padding: 30px 25px; background: linear-gradient(90deg, rgba(20,5,8,.75), rgba(20,5,8,.25)); }
+    .overlay > div { max-width: 100%; }
+    .overlay h1 { font-size: clamp(42px, 12vw, 60px); letter-spacing: -1px; }
+    #copy .hero-tagline { font-size: 10px; letter-spacing: 2px; }
+    #copy > p:not(.hero-tagline) { font-size: 13px; }
+    #copy a { padding: 12px 20px; font-size: 11px; }
+  }
+
+
 /* banner down section */
 .top-marquee {
     width: 100%;
@@ -2929,3 +2950,135 @@ a {
         flex: 5;
     }
 }
+
+
+/* ==========preloader css ======= */
+  /* =====================================================
+     PRELOADER : pura screen brocade kapor, load hole
+     kapor-ta bame sore jay, edge-ta tewa-medha (organic)
+     ===================================================== */
+    .pl2 {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+      pointer-events: all;
+    }
+
+    /* shudhu kapor + border-er upor shadow porbe (pichone-r website-er upor) */
+    .pl2_wrap {
+      position: absolute;
+      inset: 0;
+      filter: drop-shadow(12px 0 18px rgba(30, 0, 0, .45));
+    }
+
+    /* ---- fabric layer ---- */
+    .pl2_fabric {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #b30d14;
+    }
+
+    .pl2_pull {
+      position: absolute;
+      inset: -4%;
+      will-change: transform;
+    }
+
+    /* JS: tane bame */
+    .pl2_img {
+      position: absolute;
+      inset: 0;
+      background: url('./image/preloader/preloader.png') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: pl2_breathe 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes pl2_breathe {
+      to {
+        transform: scale(1.11);
+      }
+    }
+
+    /* kaporer upor alo-r jhilik (silk shimmer) */
+    .pl2_fabric::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 170, .22) 50%, transparent 65%);
+      background-size: 240% 100%;
+      background-position: 160% 0;
+      animation: pl2_shimmer 3.4s ease-in-out infinite;
+      mix-blend-mode: soft-light;
+    }
+
+    @keyframes pl2_shimmer {
+      0% {
+        background-position: 160% 0;
+      }
+
+      100% {
+        background-position: -60% 0;
+      }
+    }
+
+    /* ---- sona-li zari border (kaporer edge-er dhar) ---- */
+    .pl2_border {
+      position: absolute;
+      inset: 0;
+      display: none;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, rgba(110, 50, 8, .38) 0 2px, transparent 2px 9px),
+        linear-gradient(90deg, #8a5a14 0%, #f6dc92 16%, #c58a2a 34%, #fff0b8 50%, #c58a2a 66%, #f6dc92 84%, #8a5a14 100%);
+    }
+
+    /* ---- bhitor-er chhoto brand (iccha na hole display:none) ---- */
+    .pl2_brand {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      z-index: 5;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #fff3c9;
+      text-shadow: 0 4px 30px rgba(60, 0, 0, .75);
+      opacity: 0;
+      animation: pl2_brand_in 1s .3s ease forwards;
+      pointer-events: none;
+    }
+
+    .pl2_brand b {
+      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: .34em;
+      margin-right: -.34em;
+    }
+
+    .pl2_brand i {
+      font-size: clamp(.95rem, 1.4vw, 1.2rem);
+      letter-spacing: .1em;
+      margin-top: 6px;
+      opacity: .9;
+    }
+
+    .pl2_brand.is-hidden {
+      display: none;
+    }
+
+    .pl2.is-leaving .pl2_brand {
+      opacity: 0 !important;
+      transition: opacity .35s;
+      animation: none;
+    }
+
+    @keyframes pl2_brand_in {
+      to {
+        opacity: 1;
+      }
+    }
+
+    
